@@ -1,0 +1,152 @@
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Tahoma,sans-serif; }
+body { background:linear-gradient(135deg,#e0f7fa,#f1f8e9); color:#333; min-height:100vh; }
+
+/* ===== HEADER & NAV ===== */
+header {
+  background:linear-gradient(135deg,#0077b6,#00b4d8);
+  color:#fff; padding:20px;
+  box-shadow:0 4px 12px rgba(0,0,0,.15);
+}
+.brand { text-align:center; margin-bottom:12px; }
+.brand h1 { font-size:1.9rem; }
+.brand p { opacity:.9; }
+
+nav ul {
+  list-style:none; display:flex; justify-content:center;
+  gap:8px; flex-wrap:wrap;
+}
+nav a {
+  color:#fff; text-decoration:none; padding:8px 14px;
+  border-radius:20px; font-weight:600; font-size:.9rem;
+  transition:background .2s;
+}
+nav a:hover { background:rgba(255,255,255,.25); }
+
+/* ===== MAIN ===== */
+main { max-width:1250px; margin:25px auto; padding:0 15px; }
+
+section {
+  background:#fff; border-radius:12px; padding:25px;
+  box-shadow:0 4px 20px rgba(0,0,0,.08);
+  margin-bottom:25px;
+}
+
+h2 {
+  color:#0077b6; margin-bottom:15px;
+  border-bottom:2px solid #00b4d8; padding-bottom:8px;
+  font-size:1.3rem;
+}
+
+/* ===== HERO ===== */
+.hero-img {
+  width:100%; max-height:320px; object-fit:cover;
+  border-radius:12px; margin-top:15px;
+  box-shadow:0 4px 15px rgba(0,0,0,.1);
+}
+
+/* ===== LAYANAN / PAKET ===== */
+.hint { font-size:.85rem; color:#666; margin-bottom:15px; }
+.paket-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+}
+.paket-card {
+  background:linear-gradient(135deg,#e0f7fa,#fff);
+  border:2px solid #caf0f8; border-radius:12px;
+  padding:18px; transition:transform .2s, box-shadow .2s;
+}
+.paket-card:hover {
+  transform:translateY(-4px);
+  box-shadow:0 8px 20px rgba(0,119,182,.2);
+}
+.paket-card h3 { color:#0077b6; margin-bottom:6px; }
+.paket-card .harga { font-weight:700; color:#e63946; margin:6px 0; }
+.paket-card p { font-size:.88rem; color:#555; }
+
+/* ===== FORM ===== */
+.form-group { margin-bottom:15px; }
+label {
+  display:block; font-weight:600; margin-bottom:5px;
+  color:#023e8a; font-size:.92rem;
+}
+.req { color:#e63946; }
+input,select,textarea {
+  width:100%; padding:10px 12px;
+  border:1.5px solid #caf0f8; border-radius:8px;
+  font-size:.95rem; outline:none; transition:border .2s;
+}
+input:focus,select:focus,textarea:focus {
+  border-color:#00b4d8; box-shadow:0 0 0 3px rgba(0,180,216,.15);
+}
+input.invalid,select.invalid,textarea.invalid {
+  border-color:#e63946; background:#fff5f5;
+}
+.error {
+  display:block; color:#e63946; font-size:.8rem;
+  margin-top:4px; min-height:16px;
+}
+
+button {
+  cursor:pointer; border:none; border-radius:8px;
+  padding:10px 16px; font-weight:600; font-size:.9rem;
+  transition:transform .15s, box-shadow .15s;
+}
+button:hover { transform:translateY(-2px); box-shadow:0 4px 10px rgba(0,0,0,.15); }
+
+#btnSubmit {
+  width:100%; background:linear-gradient(135deg,#0077b6,#00b4d8);
+  color:#fff; padding:12px; font-size:1rem;
+}
+
+#message {
+  margin-top:15px; padding:10px; border-radius:8px;
+  text-align:center; font-weight:600; display:none;
+}
+#message.success { display:block; background:#d4edda; color:#155724; }
+#message.error   { display:block; background:#f8d7da; color:#721c24; }
+
+/* ===== TABLE ===== */
+.table-controls { display:flex; gap:8px; margin-bottom:15px; flex-wrap:wrap; }
+#searchInput {
+  flex:1; min-width:160px; padding:9px 12px;
+  border:1.5px solid #caf0f8; border-radius:8px;
+}
+.btn-refresh { background:#0077b6; color:#fff; }
+.btn-download { background:#2a9d8f; color:#fff; }
+.btn-download-json { background:#e76f51; color:#fff; }
+
+.table-wrapper {
+  overflow-x:auto; max-height:480px; overflow-y:auto;
+  border-radius:8px;
+}
+table { width:100%; border-collapse:collapse; font-size:.85rem; }
+th {
+  background:#0077b6; color:#fff; padding:10px 8px;
+  text-align:left; position:sticky; top:0; z-index:1;
+}
+td { padding:8px; border-bottom:1px solid #e0f7fa; vertical-align:top; }
+tbody tr:nth-child(even) { background:#f8fdff; }
+tbody tr:hover { background:#e0f7fa; }
+
+.btn-delete { background:#e63946; color:#fff; padding:6px 10px; font-size:.8rem; }
+.empty-row td { text-align:center; color:#888; padding:20px; }
+
+.summary {
+  margin-top:15px; text-align:right;
+  font-size:.9rem; color:#0077b6; font-weight:600;
+}
+
+/* ===== KONTAK ===== */
+.kontak article p { margin:6px 0; }
+
+/* ===== FOOTER ===== */
+footer {
+  text-align:center; padding:20px;
+  color:#0077b6; font-size:.9rem;
+}
+
+@media (max-width:600px) {
+  .table-controls { flex-direction:column; }
+  .table-controls input, .table-controls button { width:100%; }
+}

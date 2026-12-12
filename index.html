@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bridge Media Data — Kritik & Saran</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+<!-- ============ HEADER + NAV (semantik) ============ -->
+<header>
+  <div class="brand">
+    <h1>Bridge Media Data</h1>
+    <p>Kritik & Saran Pelanggan</p>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="#beranda">Beranda</a></li>
+      <li><a href="#layanan">Layanan</a></li>
+      <li><a href="#formulir">Formulir</a></li>
+      <li><a href="#daftar">Daftar Data</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ============ BERANDA / HERO ============ -->
+  <section id="beranda" class="hero">
+    <article>
+      <h2>Selamat Datang di Bridge Media Data</h2>
+      <p>
+        Bridge Media Data adalah penyedia layanan internet cepat dan stabil untuk
+        rumah & bisnis. Kami membuka ruang <strong>kritik & saran</strong> agar
+        layanan kami terus berkembang sesuai kebutuhan Anda.
+      </p>
+      <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=900&q=80"
+           alt="Ilustrasi jaringan internet" class="hero-img">
+    </article>
+  </section>
+
+  <!-- ============ LAYANAN (AJAX dari paket.json) ============ -->
+  <section id="layanan" class="layanan">
+    <h2>Paket Internet Kami</h2>
+    <p class="hint">Data dimuat via AJAX dari <code>paket.json</code>.</p>
+    <div id="paketContainer" class="paket-grid"></div>
+    <div id="paketMessage"></div>
+  </section>
+
+  <!-- ============ FORMULIR ============ -->
+  <section id="formulir" class="form-section">
+    <h2>Formulir Kritik & Saran</h2>
+    <form id="feedbackForm" novalidate>
+      <div class="form-group">
+        <label for="nama">Nama Lengkap <span class="req">*</span></label>
+        <input type="text" id="nama" placeholder="Masukkan nama lengkap">
+        <small class="error" id="err-nama"></small>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email <span class="req">*</span></label>
+        <input type="email" id="email" placeholder="contoh@email.com">
+        <small class="error" id="err-email"></small>
+      </div>
+
+      <div class="form-group">
+        <label for="telepon">No. Telepon <span class="req">*</span></label>
+        <input type="tel" id="telepon" placeholder="08xxxxxxxxxx (10–13 digit)">
+        <small class="error" id="err-telepon"></small>
+      </div>
+
+      <div class="form-group">
+        <label for="paket">Paket Internet <span class="req">*</span></label>
+        <select id="paket">
+          <option value="">-- Pilih Paket --</option>
+          <option value="Home 10 Mbps">Home 10 Mbps</option>
+          <option value="Home 20 Mbps">Home 20 Mbps</option>
+          <option value="Home 50 Mbps">Home 50 Mbps</option>
+          <option value="Bisnis 100 Mbps">Bisnis 100 Mbps</option>
+        </select>
+        <small class="error" id="err-paket"></small>
+      </div>
+
+      <div class="form-group">
+        <label for="kategori">Kategori <span class="req">*</span></label>
+        <select id="kategori">
+          <option value="">-- Pilih Kategori --</option>
+          <option value="Kritik">Kritik</option>
+          <option value="Saran">Saran</option>
+          <option value="Keluhan">Keluhan</option>
+          <option value="Pujian">Pujian</option>
+        </select>
+        <small class="error" id="err-kategori"></small>
+      </div>
+
+      <div class="form-group">
+        <label for="pesan">Pesan <span class="req">*</span></label>
+        <textarea id="pesan" rows="4" placeholder="Minimal 10 karakter..."></textarea>
+        <small class="error" id="err-pesan"></small>
+      </div>
+
+      <button type="submit" id="btnSubmit">➕ Kirim / Tambah Data</button>
+    </form>
+    <div id="message"></div>
+  </section>
+
+  <!-- ============ DAFTAR DATA ============ -->
+  <section id="daftar" class="table-section">
+    <h2>Daftar Kritik & Saran</h2>
+
+    <div class="table-controls">
+      <input type="text" id="searchInput" placeholder="🔍 Cari nama / email / pesan...">
+      <button id="btnRefresh" class="btn-refresh">🔄 Refresh</button>
+      <button id="btnDownloadCSV" class="btn-download">⬇️ CSV</button>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>No</th><th>Nama</th><th>Email</th><th>Telepon</th>
+            <th>Paket</th><th>Kategori</th><th>Pesan</th><th>Tanggal</th><th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="feedbackBody"></tbody>
+      </table>
+    </div>
+
+    <div class="summary">Total data: <span id="totalData">0</span></div>
+  </section>
+
+  <!-- ============ KONTAK ============ -->
+  <section id="kontak" class="kontak">
+    <h2>Kontak Kami</h2>
+    <article>
+      <p>📞 <strong>Call Center:</strong> 1500-123</p>
+      <p>✉️ <strong>Email:</strong> support@bridgemediadata.id</p>
+      <p>📍 <strong>Alamat:</strong> Jl. Fiber Optik No. 88, Jakarta</p>
+    </article>
+  </section>
+
+</main>
+
+<footer>
+  <p>&copy; 2025 Bridge Media Data. Semua hak dilindungi.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
